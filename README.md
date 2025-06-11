@@ -1,4 +1,4 @@
-# 👋 Hi there! I'm [Your Name]
+# 👋 Hi there! I'm Matsakon
 
 🎓 I'm a **Robotic Engineering student** with a strong interest in technology, especially in:
 
