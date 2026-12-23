@@ -4,11 +4,14 @@
       .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 
-      @keyframes rowPulse {
-        0%, 82%, 100% { opacity: 1; }
-        90% { opacity: 0.65; }
+      @keyframes logBuild {
+        0% { opacity: 0; transform: translateX(-6px); }
+        5% { opacity: 1; transform: translateX(0); }
+        82% { opacity: 1; transform: translateX(0); }
+        89% { opacity: 0; transform: translateX(0); }
+        100% { opacity: 0; transform: translateX(-6px); }
       }
-      .row { animation: rowPulse 7s ease-in-out infinite; }
+      .row { opacity: 0; animation: logBuild 12s ease-out infinite; }
     
     </style>
   </defs>
@@ -23,25 +26,25 @@
     <text class="mono" x="112" y="70" font-size="12.5" font-weight="700" fill="#fb7185">(HEAD -&gt; main)</text>
     <text class="mono" x="228" y="70" font-size="12.5" fill="#f0f6fc">Building full-stack web apps with TypeScript, React &amp; modern tooling</text>
   </g>
-  <g class="row" style="animation-delay:0.12s">
+  <g class="row" style="animation-delay:0.25s">
     <rect x="26" y="93" width="10" height="10" rx="2.5" fill="#e11d48"/>
     <text class="mono" x="50" y="102" font-size="12.5" font-weight="600" fill="#e11d48">7e3b8d0</text>
     
     <text class="mono" x="112" y="102" font-size="12.5" fill="#f0f6fc">Trained YOLOv8 + DIP model for real-time CCTV weapon detection</text>
   </g>
-  <g class="row" style="animation-delay:0.24s">
+  <g class="row" style="animation-delay:0.5s">
     <rect x="26" y="125" width="10" height="10" rx="2.5" fill="#e11d48"/>
     <text class="mono" x="50" y="134" font-size="12.5" font-weight="600" fill="#e11d48">5c1a9f4</text>
     
     <text class="mono" x="112" y="134" font-size="12.5" fill="#f0f6fc">Built YOM smart planter — IoT sensors, embedded C/C++ &amp; plant DB</text>
   </g>
-  <g class="row" style="animation-delay:0.36s">
+  <g class="row" style="animation-delay:0.75s">
     <rect x="26" y="157" width="10" height="10" rx="2.5" fill="#e11d48"/>
     <text class="mono" x="50" y="166" font-size="12.5" font-weight="600" fill="#e11d48">3d8e2b1</text>
     
     <text class="mono" x="112" y="166" font-size="12.5" fill="#f0f6fc">Kyutech × KMUTNB international PBL robotics engineering project</text>
   </g>
-  <g class="row" style="animation-delay:0.48s">
+  <g class="row" style="animation-delay:1.0s">
     <rect x="26" y="189" width="10" height="10" rx="2.5" fill="#e11d48"/>
     <text class="mono" x="50" y="198" font-size="12.5" font-weight="600" fill="#e11d48">1b0f6e9</text>
     

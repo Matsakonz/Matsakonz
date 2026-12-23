@@ -4,15 +4,18 @@
       .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 
-      @keyframes cardPulse {
-        0%, 86%, 100% { opacity: 1; }
-        93% { opacity: 0.78; }
+      @keyframes cardBuild {
+        0% { opacity: 0; transform: translateY(6px); }
+        5% { opacity: 1; transform: translateY(0); }
+        84% { opacity: 1; transform: translateY(0); }
+        91% { opacity: 0; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(6px); }
       }
-      .card { animation: cardPulse 8s ease-in-out infinite; }
+      .card { opacity: 0; animation: cardBuild 12s ease-out infinite; }
     
     </style>
   </defs>
-  <g class="card" style="animation-delay:0.3s">
+  <g class="card" style="animation-delay:0.6s">
   <rect x="0.5" y="0.5" width="423" height="131" rx="11" fill="#0d1117" stroke="#21262d"/>
   <rect x="22" y="21" width="9" height="9" rx="2" fill="#e11d48"/>
   <text class="mono" x="39" y="30" font-size="13.5" font-weight="700" fill="#fb7185">YOM_FinalProject</text>

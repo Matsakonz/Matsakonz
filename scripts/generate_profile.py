@@ -297,19 +297,24 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
                 continue
             x = ox + c * step
             y = oy + r * step
-            delay = round((c * 0.035 + r * 0.025) + ((c * 7 + r * 13) % 5) * 0.04, 3)
+            # Deterministic organic scatter-to-portrait build delay (0.0s .. 2.1s)
+            pseudo = ((c * 37 + r * 17 + c * r * 3) % 19) / 19.0
+            delay = round(0.05 + (r / grid_n) * 1.15 + pseudo * 0.85, 3)
             fill = t["levels"][lvl]
-            cls = "px-hi" if lvl >= 3 else "px-lo"
+            # Base empty cell underneath so dark grid stays intact while building
             avatar_rects.append(
-                f'    <rect class="{cls}" x="{x:.1f}" y="{y:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="1.6" fill="{fill}" style="animation-delay:{delay}s"/>'
+                f'    <rect x="{x:.1f}" y="{y:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="1.6" fill="{t["levels"][0]}" opacity="0.55"/>'
             )
+            if lvl > 0:
+                avatar_rects.append(
+                    f'    <rect class="px-build" x="{x:.1f}" y="{y:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="1.6" fill="{fill}" style="animation-delay:{delay}s"/>'
+                )
 
-    # 2) Pixel text "MATSAKONZ" on the right
+    # 2) Pixel text "MATSAKONZ" on the right — scatters random red noise, then resolves into clean letters!
     word = "MATSAKONZ"
     p_sq = 8.4
     p_gap = 1.8
     p_step = p_sq + p_gap
-    # Width of 9 chars * 5 cols + 8 gaps * 1 col = 53 cols -> 53 * 10.2 = 540.6px
     tx0 = 282.0
     ty0 = 56.0
     text_rects = []
@@ -319,40 +324,59 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
         cols = len(glyph[0])
         for row_idx, row_str in enumerate(glyph):
             for c_idx, bit in enumerate(row_str):
-                x = tx0 + (col_cursor + c_idx) * p_step
+                gx = col_cursor + c_idx
+                x = tx0 + gx * p_step
                 y = ty0 + row_idx * p_step
+                # Always draw base empty contribution square
+                text_rects.append(
+                    f'    <rect x="{x:.1f}" y="{y:.1f}" width="{p_sq:.1f}" height="{p_sq:.1f}" rx="1.8" fill="{t["levels"][0]}" opacity="0.5"/>'
+                )
+                hsh = (gx * 29 + row_idx * 43 + ch_idx * 11) % 23
                 if bit == "1":
-                    # Alternate top/bottom bright & crimson for subtle depth
                     fill = t["levels"][4] if (row_idx <= 1 or (ch_idx + row_idx) % 4 == 0) else t["levels"][3]
-                    delay = round(0.15 + (col_cursor + c_idx) * 0.022 + row_idx * 0.03, 3)
+                    # Letters lock in smoothly left-to-right with slight organic scatter (0.45s .. 2.0s)
+                    delay = round(0.45 + (gx / 53.0) * 1.15 + (hsh / 23.0) * 0.45, 3)
                     text_rects.append(
-                        f'    <rect class="lit" x="{x:.1f}" y="{y:.1f}" width="{p_sq:.1f}" height="{p_sq:.1f}" rx="1.8" fill="{fill}" style="animation-delay:{delay}s"/>'
+                        f'    <rect class="px-build" x="{x:.1f}" y="{y:.1f}" width="{p_sq:.1f}" height="{p_sq:.1f}" rx="1.8" fill="{fill}" style="animation-delay:{delay}s"/>'
                     )
                 else:
-                    # Subtle background grid square like GitHub contribution canvas
-                    text_rects.append(
-                        f'    <rect x="{x:.1f}" y="{y:.1f}" width="{p_sq:.1f}" height="{p_sq:.1f}" rx="1.8" fill="{t["levels"][0]}" opacity="0.55"/>'
-                    )
+                    # ~45% of background cells briefly flash red during the scramble/build phase, then disappear cleanly
+                    if hsh < 10:
+                        noise_fill = t["levels"][2] if hsh < 6 else t["levels"][3]
+                        n_delay = round((hsh / 10.0) * 0.95 + (gx % 5) * 0.07, 3)
+                        text_rects.append(
+                            f'    <rect class="px-noise" x="{x:.1f}" y="{y:.1f}" width="{p_sq:.1f}" height="{p_sq:.1f}" rx="1.8" fill="{noise_fill}" style="animation-delay:{n_delay}s"/>'
+                        )
         col_cursor += cols + 1
 
     # Subtitle & metadata
     bio = "Robotic engineering student · Robotics, IoT &amp; full-stack web"
     sub = "KMUTNB · Keep building. Keep learning."
 
+    # 12s cycle: builds cleanly (0-18%), stays 100% solid & clean (18-86%), clears (86-94%), repeats
     css = f"""
-      @keyframes popIn {{
-        0%, 74%, 100% {{ opacity: 1; transform: scale(1); }}
-        82% {{ opacity: 0.1; transform: scale(0.38); }}
-        92% {{ opacity: 1; transform: scale(1.06); }}
+      @keyframes buildHold {{
+        0% {{ opacity: 0; }}
+        4% {{ opacity: 1; }}
+        80% {{ opacity: 1; }}
+        88% {{ opacity: 0; }}
+        100% {{ opacity: 0; }}
       }}
-      @keyframes textBuild {{
-        0%, 74%, 100% {{ opacity: 1; }}
-        82% {{ opacity: 0.08; }}
-        91% {{ opacity: 1; }}
+      @keyframes noiseFlash {{
+        0% {{ opacity: 0; }}
+        3% {{ opacity: 0.92; }}
+        11% {{ opacity: 0.92; }}
+        16% {{ opacity: 0; }}
+        100% {{ opacity: 0; }}
       }}
-      .px-hi {{ transform-box: fill-box; transform-origin: center; animation: popIn 7.5s ease-in-out infinite; }}
-      .px-lo {{ transform-box: fill-box; transform-origin: center; animation: popIn 7.5s ease-in-out infinite; }}
-      .lit {{ animation: textBuild 7.5s ease-in-out infinite; }}
+      @keyframes metaHold {{
+        0%, 10% {{ opacity: 0; }}
+        18%, 84% {{ opacity: 1; }}
+        92%, 100% {{ opacity: 0; }}
+      }}
+      .px-build {{ opacity: 0; animation: buildHold 12s ease-in-out infinite; }}
+      .px-noise {{ opacity: 0; animation: noiseFlash 12s ease-in-out infinite; }}
+      .meta {{ animation: metaHold 12s ease-in-out infinite; }}
     """
 
     body = f"""  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t['card_bg']}" stroke="{t['border']}"/>
@@ -398,7 +422,7 @@ def generate_about(theme_name: str) -> str:
 
     for i, (sha, ref, msg) in enumerate(commits):
         y = start_y + i * dy
-        delay = round(0.12 * i, 2)
+        delay = round(0.25 * i, 2)
         node_fill = t["accent_bright"] if i == 0 else t["accent"]
         ref_svg = ""
         msg_x = 112
@@ -413,11 +437,14 @@ def generate_about(theme_name: str) -> str:
   </g>""")
 
     css = """
-      @keyframes rowPulse {
-        0%, 82%, 100% { opacity: 1; }
-        90% { opacity: 0.65; }
+      @keyframes logBuild {
+        0% { opacity: 0; transform: translateX(-6px); }
+        5% { opacity: 1; transform: translateX(0); }
+        82% { opacity: 1; transform: translateX(0); }
+        89% { opacity: 0; transform: translateX(0); }
+        100% { opacity: 0; transform: translateX(-6px); }
       }
-      .row { animation: rowPulse 7s ease-in-out infinite; }
+      .row { opacity: 0; animation: logBuild 12s ease-out infinite; }
     """
 
     body = f"""  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t['card_bg']}" stroke="{t['border']}"/>
@@ -461,7 +488,7 @@ def generate_stack(theme_name: str) -> str:
         c = idx % cols
         x = ox + c * (tile_w + gap_x)
         y = oy + r * (tile_h + gap_y)
-        delay = round(0.06 * idx, 2)
+        delay = round(0.11 * idx, 2)
         # Badge text color (dark text on bright yellow/cyan)
         fg = "#0d1117" if color in ("#f7df1e", "#61dafb", "#f59e0b", "#fb7185") else "#ffffff"
         tiles.append(f"""  <g class="tile" style="animation-delay:{delay}s">
@@ -472,11 +499,14 @@ def generate_stack(theme_name: str) -> str:
   </g>""")
 
     css = """
-      @keyframes tilePulse {
-        0%, 84%, 100% { opacity: 1; }
-        92% { opacity: 0.55; }
+      @keyframes tileBuild {
+        0% { opacity: 0; transform: translateY(6px); }
+        5% { opacity: 1; transform: translateY(0); }
+        82% { opacity: 1; transform: translateY(0); }
+        89% { opacity: 0; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(6px); }
       }
-      .tile { animation: tilePulse 6.5s ease-in-out infinite; }
+      .tile { opacity: 0; animation: tileBuild 12s ease-out infinite; }
     """
 
     body = f"""  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t['card_bg']}" stroke="{t['border']}"/>
@@ -531,26 +561,26 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
         else:
             filled_rows = max(1, min(max_rows, int(round(math.sqrt(val / max_val) * max_rows))))
 
-        # Background ghost rows + filled animated rows
+        # Background ghost rows + filled animated rows (builds bottom-to-top, stays clean, resets)
         for r in range(max_rows):
             y = base_y - (r + 1) * b_step
             for c in range(3):
                 x = cx + c * b_step
+                bars_svg.append(
+                    f'    <rect x="{x:.1f}" y="{y:.1f}" width="{b_sq}" height="{b_sq}" rx="2" fill="{t["levels"][0]}" opacity="0.5"/>'
+                )
                 if r < filled_rows:
                     lvl = 4 if r == filled_rows - 1 else (3 if r >= filled_rows - 3 else 2)
-                    delay = round(0.1 * m_idx + 0.055 * r + 0.015 * c, 3)
+                    delay = round(0.22 * m_idx + 0.11 * r + 0.02 * c, 3)
                     bars_svg.append(
                         f'    <rect class="brick" x="{x:.1f}" y="{y:.1f}" width="{b_sq}" height="{b_sq}" rx="2" fill="{t["levels"][lvl]}" style="animation-delay:{delay}s"/>'
-                    )
-                else:
-                    bars_svg.append(
-                        f'    <rect x="{x:.1f}" y="{y:.1f}" width="{b_sq}" height="{b_sq}" rx="2" fill="{t["levels"][0]}" opacity="0.5"/>'
                     )
 
         val_y = base_y - max(filled_rows, 1) * b_step - 8
         center_x = cx + 1.5 * b_step - b_gap / 2
+        val_delay = round(0.22 * m_idx + 0.11 * max(filled_rows, 1), 3)
         bars_svg.append(
-            f'    <text class="mono" x="{center_x:.1f}" y="{val_y:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="{t["text"]}">{val:,}</text>'
+            f'    <text class="mono brick" x="{center_x:.1f}" y="{val_y:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="{t["text"]}" style="animation-delay:{val_delay}s">{val:,}</text>'
         )
         bars_svg.append(
             f'    <text class="mono" x="{center_x:.1f}" y="224" text-anchor="middle" font-size="10.5" fill="{t["subtext"]}">{label}</text>'
@@ -585,7 +615,10 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
         c = i % 10
         x = wx0 + c * w_step
         y = wy0 + r * w_step
-        delay = round(0.012 * i, 3)
+        delay = round(0.018 * i, 3)
+        waffle_cells.append(
+            f'    <rect x="{x:.1f}" y="{y:.1f}" width="{w_sq}" height="{w_sq}" rx="2.5" fill="{t["levels"][0]}" opacity="0.5"/>'
+        )
         waffle_cells.append(
             f'    <rect class="brick" x="{x:.1f}" y="{y:.1f}" width="{w_sq}" height="{w_sq}" rx="2.5" fill="{flat_colors[i]}" style="animation-delay:{delay}s"/>'
         )
@@ -601,12 +634,14 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
     <text class="mono" x="{W - 22}" y="{ly}" text-anchor="end" font-size="11" fill="{t['subtext']}">{pct:.1f}%</text>""")
 
     css = """
-      @keyframes brickIn {
-        0%, 76%, 100% { opacity: 1; transform: scale(1); }
-        85% { opacity: 0.12; transform: scale(0.45); }
-        93% { opacity: 1; transform: scale(1.05); }
+      @keyframes brickBuild {
+        0% { opacity: 0; }
+        3% { opacity: 1; }
+        80% { opacity: 1; }
+        88% { opacity: 0; }
+        100% { opacity: 0; }
       }
-      .brick { transform-box: fill-box; transform-origin: center; animation: brickIn 8s ease-in-out infinite; }
+      .brick { opacity: 0; animation: brickBuild 12s ease-in-out infinite; }
     """
 
     body = f"""  <!-- Left Card: Stats -->
@@ -674,11 +709,19 @@ def generate_streak(theme_name: str, profile: dict) -> str:
             x = gx0 + w_idx * step
             y = gy0 + d_idx * step
             fill = t["levels"][lvl]
-            delay = round(w_idx * 0.065 + d_idx * 0.025, 3)
-            cls = "cell-active" if lvl > 0 else "cell-idle"
+            # Sweeping wave across the 50-week grid (just like the clip's red scan wave)
+            wave_delay = round(w_idx * 0.08 + abs(d_idx - 3) * 0.045, 3)
             cells.append(
-                f'    <rect class="{cls}" x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{fill}" style="animation-delay:{delay}s"/>'
+                f'    <rect x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{t["levels"][0]}"/>'
             )
+            if lvl > 0:
+                cells.append(
+                    f'    <rect class="cell-active" x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{fill}" style="animation-delay:{wave_delay}s"/>'
+                )
+            else:
+                cells.append(
+                    f'    <rect class="cell-wave" x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{t["levels"][2]}" style="animation-delay:{wave_delay}s"/>'
+                )
 
     # Weekday labels
     day_labels = [
@@ -704,16 +747,21 @@ def generate_streak(theme_name: str, profile: dict) -> str:
   <text class="mono" x="{sx}" y="183" font-size="10.5" fill="{t['subtext']}">longest streak</text>"""
 
     css = f"""
-      @keyframes waveIdle {{
-        0%, 80%, 100% {{ opacity: 1; }}
-        88% {{ fill: {t['levels'][1]}; opacity: 0.95; }}
+      @keyframes waveGlow {{
+        0% {{ opacity: 0; }}
+        4% {{ opacity: 0.72; }}
+        10% {{ opacity: 0; }}
+        100% {{ opacity: 0; }}
       }}
-      @keyframes waveActive {{
-        0%, 75%, 100% {{ opacity: 1; }}
-        86% {{ fill: {t['levels'][4]}; }}
+      @keyframes activeBuild {{
+        0% {{ opacity: 0; }}
+        5% {{ opacity: 1; }}
+        82% {{ opacity: 1; }}
+        90% {{ opacity: 0; }}
+        100% {{ opacity: 0; }}
       }}
-      .cell-idle {{ animation: waveIdle 6.5s ease-in-out infinite; }}
-      .cell-active {{ animation: waveActive 6.5s ease-in-out infinite; }}
+      .cell-wave {{ opacity: 0; animation: waveGlow 9s ease-in-out infinite; }}
+      .cell-active {{ opacity: 0; animation: activeBuild 9s ease-in-out infinite; }}
     """
 
     body = f"""  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t['card_bg']}" stroke="{t['border']}"/>
@@ -797,13 +845,16 @@ def generate_project_card(theme_name: str, repo: dict, idx: int) -> str:
         for i, line in enumerate(desc_lines)
     )
 
-    delay = round(0.1 * idx, 2)
+    delay = round(0.2 * idx, 2)
     css = """
-      @keyframes cardPulse {
-        0%, 86%, 100% { opacity: 1; }
-        93% { opacity: 0.78; }
+      @keyframes cardBuild {
+        0% { opacity: 0; transform: translateY(6px); }
+        5% { opacity: 1; transform: translateY(0); }
+        84% { opacity: 1; transform: translateY(0); }
+        91% { opacity: 0; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(6px); }
       }
-      .card { animation: cardPulse 8s ease-in-out infinite; }
+      .card { opacity: 0; animation: cardBuild 12s ease-out infinite; }
     """
 
     body = f"""  <g class="card" style="animation-delay:{delay}s">
