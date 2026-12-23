@@ -261,17 +261,15 @@ def svg_wrap(width: int, height: int, css: str, body: str) -> str:
 
 def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
     """
-    Matches the clip's hero choreography (14s cycle):
-      - Left: 30x30 fine-grain pixelated portrait emerging organically out of pure background
-        (no clunky dark-gray grid boxes), building progressively from 0.1s -> 2.0s.
-      - Right: MATSAKONZ pixel letters with left-to-right red-noise scramble -> crisp letter lock-in
-        (0.2s -> 3.0s), then subtitle fades in, holds 100% clean until 11.8s, dissolves cleanly & repeats.
+    Play-once hero choreography:
+      - Left: Full 30x30 SQUARE pixelated portrait emerging organically out of pure background.
+      - Right: MATSAKONZ pixel letters with left-to-right red-noise scramble -> crisp lock-in,
+        then subtitle fades in and everything stays 100% crisp & still.
     """
     t = THEMES[theme_name]
     W, H = 860, 266
-    CYCLE = 14.0
 
-    # 1) Fine 30x30 portrait emerging from pure bg
+    # 1) Full 30x30 SQUARE portrait (no rounded corner clipping)
     grid_n = 30
     sq = 6.2
     gap = 1.2
@@ -284,7 +282,6 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
     small = gray.resize((grid_n, grid_n), Image.Resampling.LANCZOS)
     px = small.load()
 
-    # 5 rich red portrait shades (distinct from background, no gray boxes!)
     if theme_name == "dark":
         p_shades = [None, "#3d080e", "#780f1a", "#c81929", "#ff3344"]
     else:
@@ -311,24 +308,19 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
             if lvl == 0:
                 continue
 
-            # Soft organic rounded silhouette
-            nx = (c - cx_mid) / (grid_n / 2.0)
-            ny = (r - cy_mid) / (grid_n / 2.0)
-            if nx * nx + ny * ny > 1.38:
-                continue
-
             x = ox + c * step
             y = oy + r * step
-            # Emerges radially from center with deterministic organic scatter (0.05s .. 2.0s)
-            dist = math.hypot(nx, ny) / 1.25
+            nx = (c - cx_mid) / (grid_n / 2.0)
+            ny = (r - cy_mid) / (grid_n / 2.0)
+            dist = math.hypot(nx, ny) / 1.42
             hsh = ((c * 41 + r * 23 + c * r * 7) % 29) / 29.0
-            delay = round(0.05 + dist * 0.95 + hsh * 0.95, 3)
+            delay = round(0.05 + dist * 0.9 + hsh * 0.85, 3)
             fill = p_shades[lvl]
             avatar_rects.append(
-                f'    <rect class="p-px" x="{x:.1f}" y="{y:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="1.4" fill="{fill}" style="animation-delay:{delay}s"/>'
+                f'    <rect class="p-px" x="{x:.1f}" y="{y:.1f}" width="{sq:.1f}" height="{sq:.1f}" rx="1.2" fill="{fill}" style="animation-delay:{delay}s"/>'
             )
 
-    # 2) Pixel Art Name "MATSAKONZ" with left-to-right scramble -> lock-in
+    # 2) Pixel Art Name "MATSAKONZ" — left-to-right scramble -> lock-in (plays ONCE)
     word = "MATSAKONZ"
     p_sq = 8.4
     p_gap = 1.9
@@ -338,45 +330,28 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
     total_cols = len(word) * 6 - 1
 
     text_rects = []
-    # 5 discrete scramble-band keyframes so each column band resolves left-to-right!
-    # Band b (0..4): noise visible from 0.25s..resolve_end[b], then snaps to 0!
-    # Band b letters: lock in right as band's noise clears!
-    band_noise_css = []
-    band_letter_css = []
+    band_css = []
     n_bands = 6
     for b in range(n_bands):
-        # Noise starts right away (0.2s..0.5s), resolves left-to-right from 1.25s to 2.85s
-        t_start = 0.20 + b * 0.08
-        t_resolve = 1.25 + b * 0.32
-        p_s = t_start / CYCLE * 100.0
-        p_mid1 = (t_start + (t_resolve - t_start) * 0.35) / CYCLE * 100.0
-        p_mid2 = (t_start + (t_resolve - t_start) * 0.65) / CYCLE * 100.0
-        p_res = t_resolve / CYCLE * 100.0
-        p_res_end = (t_resolve + 0.22) / CYCLE * 100.0
-        p_hold_end = 85.0 + b * 0.6
-        p_clear = 90.0 + b * 0.6
-
-        band_noise_css.append(f"""
+        dur = round(1.15 + b * 0.28, 2)  # left locks at 1.15s, right locks at 2.55s
+        band_css.append(f"""
       @keyframes nBand{b} {{
-        0%, {p_s:.2f}% {{ opacity: 0; }}
-        {p_s + 1.2:.2f}% {{ opacity: 0.92; }}
-        {p_mid1:.2f}% {{ opacity: 0.25; }}
-        {p_mid2:.2f}% {{ opacity: 0.95; }}
-        {p_res:.2f}% {{ opacity: 0.75; }}
-        {p_res_end:.2f}%, 100% {{ opacity: 0; }}
+        0% {{ opacity: 0; }}
+        18% {{ opacity: 0.92; }}
+        42% {{ opacity: 0.22; }}
+        68% {{ opacity: 0.95; }}
+        88% {{ opacity: 0.65; }}
+        100% {{ opacity: 0; }}
       }}
-      .nb{b} {{ opacity: 0; animation: nBand{b} {CYCLE}s linear infinite; }}""")
-
-        band_letter_css.append(f"""
       @keyframes lBand{b} {{
-        0%, {p_s:.2f}% {{ opacity: 0; }}
-        {p_mid1:.2f}% {{ opacity: 0.45; }}
-        {p_mid2:.2f}% {{ opacity: 0.15; }}
-        {p_res:.2f}% {{ opacity: 1; }}
-        {p_hold_end:.2f}% {{ opacity: 1; }}
-        {p_clear:.2f}%, 100% {{ opacity: 0; }}
+        0% {{ opacity: 0; }}
+        25% {{ opacity: 0.45; }}
+        52% {{ opacity: 0.15; }}
+        82% {{ opacity: 1; }}
+        100% {{ opacity: 1; }}
       }}
-      .lb{b} {{ opacity: 0; animation: lBand{b} {CYCLE}s linear infinite; }}""")
+      .nb{b} {{ animation: nBand{b} {dur}s ease-in-out both; }}
+      .lb{b} {{ animation: lBand{b} {dur}s ease-in-out both; }}""")
 
     col_cursor = 0
     for ch_idx, ch in enumerate(word):
@@ -389,7 +364,7 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
                 y = ty0 + row_idx * p_step
                 band = min(n_bands - 1, int(gx / total_cols * n_bands))
                 hsh = (gx * 31 + row_idx * 47 + ch_idx * 13) % 23
-                micro_delay = round((hsh % 7) * 0.045, 3)
+                micro_delay = round(0.12 + band * 0.06 + (hsh % 7) * 0.04, 3)
 
                 if bit == "1":
                     fill = t["levels"][4] if (row_idx <= 1 or (ch_idx + row_idx) % 3 == 0) else t["levels"][3]
@@ -397,7 +372,6 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
                         f'    <rect class="lb{band}" x="{x:.1f}" y="{y:.1f}" width="{p_sq:.1f}" height="{p_sq:.1f}" rx="1.6" fill="{fill}" style="animation-delay:{micro_delay}s"/>'
                     )
                 else:
-                    # ~55% of non-letter cells participate in the red matrix scramble before clearing to pure bg!
                     if hsh < 13:
                         n_fill = t["levels"][1] if hsh < 5 else (t["levels"][2] if hsh < 10 else t["levels"][3])
                         text_rects.append(
@@ -410,25 +384,20 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
 
     css = f"""
       @keyframes pBuild {{
-        0% {{ opacity: 0; }}
-        3.5% {{ opacity: 1; }}
-        84% {{ opacity: 1; }}
-        90% {{ opacity: 0; }}
-        100% {{ opacity: 0; }}
+        from {{ opacity: 0; }}
+        to {{ opacity: 1; }}
       }}
       @keyframes metaFade {{
-        0%, 19% {{ opacity: 0; transform: translateY(4px); }}
-        24%, 85% {{ opacity: 1; transform: translateY(0); }}
-        91%, 100% {{ opacity: 0; transform: translateY(0); }}
+        from {{ opacity: 0; transform: translateY(6px); }}
+        to {{ opacity: 1; transform: translateY(0); }}
       }}
-      .p-px {{ opacity: 0; animation: pBuild {CYCLE}s ease-out infinite; }}
-      .meta {{ opacity: 0; animation: metaFade {CYCLE}s ease-out infinite; }}
-{''.join(band_noise_css)}
-{''.join(band_letter_css)}
+      .p-px {{ animation: pBuild 0.38s ease-out both; }}
+      .meta {{ animation: metaFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2.45s both; }}
+{''.join(band_css)}
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>
-  <!-- Pixelated Portrait (emerges out of pure background) -->
+  <!-- Full Square 30x30 Pixelated Portrait -->
   <g>
 {chr(10).join(avatar_rects)}
   </g>
@@ -449,11 +418,13 @@ def generate_header(theme_name: str, avatar: Image.Image, profile: dict) -> str:
 
 def generate_about(theme_name: str) -> str:
     """
-    Borderless git log --graph with vertical red rail growing downward as each commit line prints.
+    Smooth play-once git log --graph:
+      - Commit dots stay 100% locked on the vertical rail x-coordinate (zero horizontal drift).
+      - Each rail segment smoothly draws downward from commit i to i+1.
+      - Text glides in smoothly beside its fixed node.
     """
     t = THEMES[theme_name]
     W, H = 860, 232
-    CYCLE = 14.0
 
     commits = [
         ("a9f4c12", "(HEAD -> main)", "Building full-stack web apps with TypeScript, React & modern tooling", "Today"),
@@ -463,27 +434,37 @@ def generate_about(theme_name: str) -> str:
         ("1b0f6e9", "", "init: Robotic Engineering student — Robotics, IoT & Web Dev", "init"),
     ]
 
-    rows_svg = []
+    rails_svg = []
+    nodes_svg = []
+    texts_svg = []
     start_y = 66
     dy = 32
     line_x = 26
-    rail_len = dy * (len(commits) - 1)
-
-    rows_svg.append(
-        f'  <line class="rail" x1="{line_x}" y1="{start_y}" x2="{line_x}" y2="{start_y + rail_len}" stroke="{t["levels"][2]}" stroke-width="2" stroke-dasharray="{rail_len}" stroke-dashoffset="{rail_len}"/>'
-    )
 
     for i, (sha, ref, msg, stamp) in enumerate(commits):
         y = start_y + i * dy
-        delay = round(0.28 * i, 2)
+        t_node = round(0.1 + 0.24 * i, 2)
+        t_text = round(t_node + 0.04, 2)
         node_fill = t["accent_bright"] if i == 0 else t["accent"]
+
+        # Individual rail segment from this commit downward to the next commit
+        if i < len(commits) - 1:
+            t_seg = round(t_node + 0.1, 2)
+            rails_svg.append(
+                f'  <line class="seg" x1="{line_x}" y1="{y}" x2="{line_x}" y2="{y + dy}" stroke="{t["levels"][2]}" stroke-width="2" stroke-dasharray="{dy}" stroke-dashoffset="{dy}" style="animation-delay:{t_seg}s"/>'
+            )
+
+        # Fixed commit dot aligned dead-center on line_x (pure opacity + tiny crisp scale, zero X-shift)
+        nodes_svg.append(
+            f'  <rect class="dot" x="{line_x - 4.5}" y="{y - 4.5}" width="9" height="9" rx="2" fill="{node_fill}" style="animation-delay:{t_node}s"/>'
+        )
+
         ref_svg = ""
         msg_x = 104
         if ref:
             ref_svg = f'<text class="mono" x="104" y="{y + 4}" font-size="12.5" font-weight="700" fill="{t["accent_bright"]}">{escape(ref)}</text>'
             msg_x = 218
-        rows_svg.append(f"""  <g class="row" style="animation-delay:{delay}s">
-    <rect x="{line_x - 4.5}" y="{y - 4.5}" width="9" height="9" rx="2" fill="{node_fill}"/>
+        texts_svg.append(f"""  <g class="row-txt" style="animation-delay:{t_text}s">
     <text class="mono" x="44" y="{y + 4}" font-size="12.5" font-weight="600" fill="{t['accent']}">{sha}</text>
     {ref_svg}
     <text class="mono" x="{msg_x}" y="{y + 4}" font-size="12.5" fill="{t['text']}">{escape(msg)}</text>
@@ -491,27 +472,30 @@ def generate_about(theme_name: str) -> str:
   </g>""")
 
     css = f"""
-      @keyframes railGrow {{
-        0% {{ stroke-dashoffset: {rail_len}; opacity: 0; }}
-        2% {{ opacity: 1; }}
-        13%, 85% {{ stroke-dashoffset: 0; opacity: 1; }}
-        91%, 100% {{ stroke-dashoffset: {rail_len}; opacity: 0; }}
+      @keyframes segDraw {{
+        from {{ stroke-dashoffset: {dy}; opacity: 0.4; }}
+        to {{ stroke-dashoffset: 0; opacity: 1; }}
       }}
-      @keyframes logBuild {{
-        0% {{ opacity: 0; transform: translateX(-8px); }}
-        3.5% {{ opacity: 1; transform: translateX(0); }}
-        84% {{ opacity: 1; transform: translateX(0); }}
-        90%, 100% {{ opacity: 0; transform: translateX(0); }}
+      @keyframes dotIn {{
+        from {{ opacity: 0; }}
+        to {{ opacity: 1; }}
       }}
-      .rail {{ animation: railGrow {CYCLE}s ease-out infinite; }}
-      .row {{ opacity: 0; animation: logBuild {CYCLE}s ease-out infinite; }}
+      @keyframes txtIn {{
+        from {{ opacity: 0; transform: translateX(-6px); }}
+        to {{ opacity: 1; transform: translateX(0); }}
+      }}
+      .seg {{ animation: segDraw 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+      .dot {{ animation: dotIn 0.28s ease-out both; }}
+      .row-txt {{ animation: txtIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }}
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>
   <rect x="20" y="20" width="9" height="9" rx="1.8" fill="{t['accent']}"/>
   <text class="mono" x="37" y="28.5" font-size="13.5" font-weight="700" fill="{t['text']}">about</text>
   <text class="mono" x="92" y="28.5" font-size="12" fill="{t['muted']}">git log --graph</text>
-{chr(10).join(rows_svg)}
+{chr(10).join(rails_svg)}
+{chr(10).join(nodes_svg)}
+{chr(10).join(texts_svg)}
   <line x1="18" y1="{H - 1}" x2="{W - 18}" y2="{H - 1}" stroke="{t['divider']}" stroke-width="1"/>"""
     return svg_wrap(W, H, css, body)
 
@@ -636,21 +620,19 @@ def generate_stack(theme_name: str) -> str:
         c = idx % cols
         cx = 20 + c * col_w + col_w / 2.0
         cy = oy + r * row_h
-        delay = round(0.14 * idx, 2)
+        delay = round(0.09 * idx, 2)
         icon = stack_icon_svg(key, cx, cy, theme_name)
         tiles.append(f"""  <g class="tile" style="animation-delay:{delay}s">
     {icon}
     <text class="mono" x="{cx:.1f}" y="{cy + 31:.1f}" text-anchor="middle" font-size="11" fill="{t['subtext']}">{escape(label)}</text>
   </g>""")
 
-    css = f"""
-      @keyframes tilePop {{
-        0% {{ opacity: 0; transform: translateY(8px); }}
-        3.5% {{ opacity: 1; transform: translateY(0); }}
-        84% {{ opacity: 1; transform: translateY(0); }}
-        90%, 100% {{ opacity: 0; transform: translateY(0); }}
-      }}
-      .tile {{ opacity: 0; animation: tilePop {CYCLE}s ease-out infinite; }}
+    css = """
+      @keyframes tilePop {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .tile { animation: tilePop 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>
@@ -708,18 +690,16 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
         else:
             filled_rows = max(1, min(max_rows, int(round(math.sqrt(val / max_val) * max_rows))))
 
-        # Stack slices bottom-to-top, each dropping from above!
+        # Stack slices bottom-to-top, each dropping from above (plays ONCE)
         for r in range(filled_rows):
             y = base_y - (r + 1) * slice_step
-            # Gradient from deep red at bottom to fiery bright red at top
             frac = r / max(1, filled_rows - 1)
             fill = t["levels"][4] if frac > 0.72 else (t["levels"][3] if frac > 0.35 else t["levels"][2])
-            delay = round(0.18 * m_idx + 0.14 * r, 3)
+            delay = round(0.14 * m_idx + 0.095 * r, 3)
             bars_svg.append(
                 f'    <rect class="drop" x="{cx}" y="{y:.1f}" width="{slice_w}" height="{slice_h}" rx="2" fill="{fill}" style="animation-delay:{delay}s"/>'
             )
 
-        # Baseline marker even if 0
         if filled_rows == 0:
             bars_svg.append(
                 f'    <rect x="{cx}" y="{base_y - 4}" width="{slice_w}" height="3" rx="1.5" fill="{t["levels"][0]}"/>'
@@ -727,7 +707,7 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
 
         val_y = base_y - max(filled_rows, 1) * slice_step - 8
         center_x = cx + slice_w / 2.0
-        val_delay = round(0.18 * m_idx + 0.14 * max(filled_rows, 1) + 0.45, 3)
+        val_delay = round(0.14 * m_idx + 0.095 * max(filled_rows, 1) + 0.38, 3)
         bars_svg.append(
             f'    <text class="mono num" x="{center_x:.1f}" y="{val_y:.1f}" text-anchor="middle" font-size="13.5" font-weight="700" fill="{t["text"]}" style="animation-delay:{val_delay}s">{val:,}</text>'
         )
@@ -768,8 +748,7 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
         c = i % 10
         x = wx0 + c * w_step
         y = wy0 + r * w_step
-        # Fill row-by-row smoothly (top -> bottom, quick sweep across each row)
-        delay = round(0.18 * r + 0.022 * c, 3)
+        delay = round(0.14 * r + 0.018 * c, 3)
         waffle_cells.append(
             f'    <rect class="w-px" x="{x:.1f}" y="{y:.1f}" width="{w_sq}" height="{w_sq}" rx="2" fill="{flat_colors[i]}" style="animation-delay:{delay}s"/>'
         )
@@ -779,36 +758,30 @@ def generate_stats_and_languages(theme_name: str, profile: dict, langs: list[tup
     for idx, (name, pct, _, col) in enumerate(counts):
         ly = wy0 + 13 + idx * 26
         short_name = name[:11]
-        l_delay = round(0.18 * lang_start_row[idx] + 0.15, 2)
+        l_delay = round(0.14 * lang_start_row[idx] + 0.12, 2)
         legend_svg.append(f"""  <g class="num" style="animation-delay:{l_delay}s">
     <rect x="{lx0:.1f}" y="{ly - 9}" width="9" height="9" rx="1.8" fill="{col}"/>
     <text class="mono" x="{lx0 + 15:.1f}" y="{ly}" font-size="11.5" font-weight="600" fill="{t['text']}">{escape(short_name)}</text>
     <text class="mono" x="{W - 20}" y="{ly}" text-anchor="end" font-size="11" fill="{t['subtext']}">{pct:.1f}%</text>
   </g>""")
 
-    css = f"""
-      @keyframes tetrisDrop {{
-        0% {{ opacity: 0; transform: translateY(-54px); }}
-        1.2% {{ opacity: 1; transform: translateY(-42px); }}
-        4.5% {{ opacity: 1; transform: translateY(0); }}
-        84% {{ opacity: 1; transform: translateY(0); }}
-        90%, 100% {{ opacity: 0; transform: translateY(0); }}
-      }}
-      @keyframes numPop {{
-        0% {{ opacity: 0; transform: translateY(4px); }}
-        3.5% {{ opacity: 1; transform: translateY(0); }}
-        84% {{ opacity: 1; transform: translateY(0); }}
-        90%, 100% {{ opacity: 0; transform: translateY(0); }}
-      }}
-      @keyframes wFill {{
-        0% {{ opacity: 0; }}
-        2.5% {{ opacity: 1; }}
-        84% {{ opacity: 1; }}
-        90%, 100% {{ opacity: 0; }}
-      }}
-      .drop {{ opacity: 0; animation: tetrisDrop {CYCLE}s cubic-bezier(0.22, 1, 0.36, 1) infinite; }}
-      .num {{ opacity: 0; animation: numPop {CYCLE}s ease-out infinite; }}
-      .w-px {{ opacity: 0; animation: wFill {CYCLE}s ease-out infinite; }}
+    css = """
+      @keyframes tetrisDrop {
+        0% { opacity: 0; transform: translateY(-44px); }
+        25% { opacity: 1; }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes numPop {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes wFill {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .drop { animation: tetrisDrop 0.46s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .num { animation: numPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .w-px { animation: wFill 0.24s ease-out both; }
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>
@@ -885,20 +858,16 @@ def generate_streak(theme_name: str, profile: dict) -> str:
             lvl = level_map.get(day["contributionLevel"], 0)
             x = gx0 + w_idx * step
             y = gy0 + d_idx * step
-            # Radial distance from center of heatmap (0.0 at center -> 1.0 at edges)
             dist = math.hypot((w_idx - mid_w) / mid_w, (d_idx - mid_d) / 3.5) / 1.41
-            delay = round(0.1 + dist * 1.9, 3)
+            delay = round(0.06 + dist * 1.45, 3)
 
-            # Base subtle grid square appears radially
             cells.append(
                 f'    <rect class="c-base" x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{t["levels"][0]}" style="animation-delay:{delay}s"/>'
             )
-            # Shockwave flash square (illuminates crimson as the radial wave sweeps outward!)
             wave_col = t["levels"][3] if dist < 0.25 else (t["levels"][2] if dist < 0.6 else t["levels"][1])
             cells.append(
                 f'    <rect class="c-shock" x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{wave_col}" style="animation-delay:{delay}s"/>'
             )
-            # Real contribution day locks into vivid crimson!
             if lvl > 0:
                 cells.append(
                     f'    <rect class="c-real" x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="2" fill="{t["levels"][lvl]}" style="animation-delay:{delay}s"/>'
@@ -921,34 +890,28 @@ def generate_streak(theme_name: str, profile: dict) -> str:
     <text class="mono" x="{sx}" y="181" font-size="10.5" fill="{t['subtext']}">longest streak</text>
   </g>"""
 
-    css = f"""
-      @keyframes baseAppear {{
-        0% {{ opacity: 0; }}
-        3% {{ opacity: 1; }}
-        84% {{ opacity: 1; }}
-        90%, 100% {{ opacity: 0; }}
-      }}
-      @keyframes shockWave {{
-        0% {{ opacity: 0; }}
-        2.5% {{ opacity: 0.9; }}
-        9% {{ opacity: 0; }}
-        100% {{ opacity: 0; }}
-      }}
-      @keyframes realHold {{
-        0% {{ opacity: 0; }}
-        3.5% {{ opacity: 1; }}
-        84% {{ opacity: 1; }}
-        90%, 100% {{ opacity: 0; }}
-      }}
-      @keyframes kpiIn {{
-        0%, 10% {{ opacity: 0; transform: translateX(6px); }}
-        16%, 85% {{ opacity: 1; transform: translateX(0); }}
-        91%, 100% {{ opacity: 0; transform: translateX(0); }}
-      }}
-      .c-base {{ opacity: 0; animation: baseAppear {CYCLE}s ease-out infinite; }}
-      .c-shock {{ opacity: 0; animation: shockWave {CYCLE}s ease-out infinite; }}
-      .c-real {{ opacity: 0; animation: realHold {CYCLE}s ease-out infinite; }}
-      .kpis {{ opacity: 0; animation: kpiIn {CYCLE}s ease-out infinite; }}
+    css = """
+      @keyframes baseAppear {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes shockWave {
+        0% { opacity: 0; }
+        28% { opacity: 0.9; }
+        100% { opacity: 0; }
+      }
+      @keyframes realHold {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes kpiIn {
+        from { opacity: 0; transform: translateX(8px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .c-base { animation: baseAppear 0.28s ease-out both; }
+      .c-shock { animation: shockWave 0.68s ease-out both; }
+      .c-real { animation: realHold 0.35s ease-out both; }
+      .kpis { animation: kpiIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both; }
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>
@@ -1033,15 +996,13 @@ def generate_project_card(theme_name: str, repo: dict, idx: int) -> str:
         for i, line in enumerate(desc_lines)
     )
 
-    delay = round(0.24 * idx, 2)
-    css = f"""
-      @keyframes cardBuild {{
-        0% {{ opacity: 0; transform: translateY(8px); }}
-        4% {{ opacity: 1; transform: translateY(0); }}
-        84% {{ opacity: 1; transform: translateY(0); }}
-        90%, 100% {{ opacity: 0; transform: translateY(0); }}
-      }}
-      .card {{ opacity: 0; animation: cardBuild {CYCLE}s ease-out infinite; }}
+    delay = round(0.16 * idx, 2)
+    css = """
+      @keyframes cardBuild {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .card { animation: cardBuild 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>
@@ -1080,7 +1041,7 @@ def generate_footer(theme_name: str, profile: dict) -> str:
     bar_rects = []
     for i in range(n_sq):
         x = bx0 + i * step
-        delay = round(0.25 + i * 0.04, 3)
+        delay = round(0.12 + i * 0.032, 3)
         fill = t["levels"][4] if i >= n_sq - 4 else (t["levels"][3] if i >= n_sq // 3 else t["levels"][2])
         bar_rects.append(
             f'    <rect x="{x:.1f}" y="{by}" width="{sq}" height="{sq}" rx="1.8" fill="{t["levels"][0]}"/>'
@@ -1091,20 +1052,17 @@ def generate_footer(theme_name: str, profile: dict) -> str:
 
     done_x = bx0 + n_sq * step + 12
 
-    css = f"""
-      @keyframes pbFill {{
-        0% {{ opacity: 0; }}
-        1.5% {{ opacity: 1; }}
-        84% {{ opacity: 1; }}
-        90%, 100% {{ opacity: 0; }}
-      }}
-      @keyframes doneShow {{
-        0%, 18% {{ opacity: 0; }}
-        21%, 85% {{ opacity: 1; }}
-        91%, 100% {{ opacity: 0; }}
-      }}
-      .pb {{ opacity: 0; animation: pbFill {CYCLE}s linear infinite; }}
-      .done {{ opacity: 0; animation: doneShow {CYCLE}s ease-out infinite; }}
+    css = """
+      @keyframes pbFill {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes doneShow {
+        from { opacity: 0; transform: translateX(-4px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .pb { animation: pbFill 0.16s ease-out both; }
+      .done { animation: doneShow 0.4s ease-out 1.95s both; }
     """
 
     body = f"""  <rect width="{W}" height="{H}" fill="{t['bg']}"/>

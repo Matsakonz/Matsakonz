@@ -5,12 +5,10 @@
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 
       @keyframes cardBuild {
-        0% { opacity: 0; transform: translateY(8px); }
-        4% { opacity: 1; transform: translateY(0); }
-        84% { opacity: 1; transform: translateY(0); }
-        90%, 100% { opacity: 0; transform: translateY(0); }
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      .card { opacity: 0; animation: cardBuild 14.0s ease-out infinite; }
+      .card { animation: cardBuild 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
     
     </style>
   </defs>

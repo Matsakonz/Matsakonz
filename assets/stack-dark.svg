@@ -5,12 +5,10 @@
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 
       @keyframes tilePop {
-        0% { opacity: 0; transform: translateY(8px); }
-        3.5% { opacity: 1; transform: translateY(0); }
-        84% { opacity: 1; transform: translateY(0); }
-        90%, 100% { opacity: 0; transform: translateY(0); }
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      .tile { opacity: 0; animation: tilePop 14.0s ease-out infinite; }
+      .tile { animation: tilePop 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
     
     </style>
   </defs>
@@ -22,47 +20,47 @@
     <rect x="72.33333333333333" y="56" width="32" height="32" rx="5" fill="#3178c6"/><text class="sans" x="90.33333333333333" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">TS</text>
     <text class="mono" x="88.3" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">TypeScript</text>
   </g>
-  <g class="tile" style="animation-delay:0.14s">
+  <g class="tile" style="animation-delay:0.09s">
     <rect x="209.0" y="56" width="32" height="32" rx="5" fill="#f7df1e"/><text class="sans" x="228.0" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#111111">JS</text>
     <text class="mono" x="225.0" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">JavaScript</text>
   </g>
-  <g class="tile" style="animation-delay:0.28s">
+  <g class="tile" style="animation-delay:0.18s">
     <path d="M359.66666666666663,57 h8 a6,6 0 0 1 6,6 v6 h-14 v-2 h8 v-2 h-11 a5,5 0 0 1 -5,-5 v-1 a6,6 0 0 1 6,-6 z" fill="#3776ab"/><path d="M363.66666666666663,87 h-8 a6,6 0 0 1 -6,-6 v-6 h14 v2 h-8 v2 h11 a5,5 0 0 1 5,5 v1 a6,6 0 0 1 -6,6 z" fill="#ffd343"/><circle cx="358.66666666666663" cy="62" r="1.6" fill="#ffffff"/><circle cx="364.66666666666663" cy="82" r="1.6" fill="#ffffff"/>
     <text class="mono" x="361.7" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">Python</text>
   </g>
-  <g class="tile" style="animation-delay:0.42s">
+  <g class="tile" style="animation-delay:0.27s">
     <polygon points="498.3333333333333,55 513.3333333333333,63.5 513.3333333333333,80.5 498.3333333333333,89 483.3333333333333,80.5 483.3333333333333,63.5" fill="#5c6bc0"/><text class="sans" x="498.3333333333333" y="78" text-anchor="middle" font-size="18" font-weight="800" fill="#ffffff">C</text>
     <text class="mono" x="498.3" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">C</text>
   </g>
-  <g class="tile" style="animation-delay:0.56s">
+  <g class="tile" style="animation-delay:0.36s">
     <polygon points="635.0,55 650.0,63.5 650.0,80.5 635.0,89 620.0,80.5 620.0,63.5" fill="#00599c"/><text class="sans" x="635.0" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">C++</text>
     <text class="mono" x="635.0" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">C++</text>
   </g>
-  <g class="tile" style="animation-delay:0.7s">
+  <g class="tile" style="animation-delay:0.45s">
     <polygon points="757.6666666666666,57 785.6666666666666,57 782.6666666666666,84 771.6666666666666,88 760.6666666666666,84" fill="#e34f26"/><text class="sans" x="771.6666666666666" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">5</text>
     <text class="mono" x="771.7" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">HTML / CSS</text>
   </g>
-  <g class="tile" style="animation-delay:0.84s">
+  <g class="tile" style="animation-delay:0.54s">
     <g stroke="#61dafb" stroke-width="1.8" fill="none"><ellipse cx="88.33333333333333" cy="146" rx="15" ry="6"/><ellipse cx="88.33333333333333" cy="146" rx="15" ry="6" transform="rotate(60 88.33333333333333 146)"/><ellipse cx="88.33333333333333" cy="146" rx="15" ry="6" transform="rotate(120 88.33333333333333 146)"/></g><circle cx="88.33333333333333" cy="146" r="3" fill="#61dafb"/>
     <text class="mono" x="88.3" y="177.0" text-anchor="middle" font-size="11" fill="#8b949e">React</text>
   </g>
-  <g class="tile" style="animation-delay:0.98s">
+  <g class="tile" style="animation-delay:0.63s">
     <circle cx="225.0" cy="146" r="16" fill="#f0f6fc"/><text class="sans" x="225.0" y="152" text-anchor="middle" font-size="17" font-weight="800" fill="#0d1117">N</text>
     <text class="mono" x="225.0" y="177.0" text-anchor="middle" font-size="11" fill="#8b949e">Next.js</text>
   </g>
-  <g class="tile" style="animation-delay:1.12s">
+  <g class="tile" style="animation-delay:0.72s">
     <polygon points="361.66666666666663,129 376.66666666666663,137.5 376.66666666666663,154.5 361.66666666666663,163 346.66666666666663,154.5 346.66666666666663,137.5" fill="#5fa04e"/><text class="sans" x="361.66666666666663" y="151" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">JS</text>
     <text class="mono" x="361.7" y="177.0" text-anchor="middle" font-size="11" fill="#8b949e">Node.js</text>
   </g>
-  <g class="tile" style="animation-delay:1.26s">
+  <g class="tile" style="animation-delay:0.81s">
     <circle cx="498.3333333333333" cy="139" r="6.2" fill="none" stroke="#e51d2e" stroke-width="3.6"/><circle cx="490.8333333333333" cy="152" r="6.2" fill="none" stroke="#3fb950" stroke-width="3.6"/><circle cx="505.8333333333333" cy="152" r="6.2" fill="none" stroke="#3b82f6" stroke-width="3.6"/>
     <text class="mono" x="498.3" y="177.0" text-anchor="middle" font-size="11" fill="#8b949e">OpenCV</text>
   </g>
-  <g class="tile" style="animation-delay:1.4s">
+  <g class="tile" style="animation-delay:0.9s">
     <rect x="620.0" y="131" width="30" height="30" rx="6" fill="none" stroke="#ff3b4a" stroke-width="2"/><circle cx="635.0" cy="146" r="6.5" fill="none" stroke="#ff3b4a" stroke-width="2"/><line x1="635.0" y1="135" x2="635.0" y2="142" stroke="#ff3b4a" stroke-width="2"/><line x1="635.0" y1="150" x2="635.0" y2="157" stroke="#ff3b4a" stroke-width="2"/><line x1="624.0" y1="146" x2="631.0" y2="146" stroke="#ff3b4a" stroke-width="2"/><line x1="639.0" y1="146" x2="646.0" y2="146" stroke="#ff3b4a" stroke-width="2"/>
     <text class="mono" x="635.0" y="177.0" text-anchor="middle" font-size="11" fill="#8b949e">YOLOv8</text>
   </g>
-  <g class="tile" style="animation-delay:1.54s">
+  <g class="tile" style="animation-delay:0.99s">
     <rect x="761.6666666666666" y="136" width="20" height="20" rx="3" fill="#e51d2e"/><rect x="766.6666666666666" y="141" width="10" height="10" rx="1.5" fill="#0d1117"/><g stroke="#ff6b78" stroke-width="2"><line x1="766.6666666666666" y1="131" x2="766.6666666666666" y2="136"/><line x1="776.6666666666666" y1="131" x2="776.6666666666666" y2="136"/><line x1="766.6666666666666" y1="156" x2="766.6666666666666" y2="161"/><line x1="776.6666666666666" y1="156" x2="776.6666666666666" y2="161"/><line x1="756.6666666666666" y1="141" x2="761.6666666666666" y2="141"/><line x1="756.6666666666666" y1="151" x2="761.6666666666666" y2="151"/><line x1="781.6666666666666" y1="141" x2="786.6666666666666" y2="141"/><line x1="781.6666666666666" y1="151" x2="786.6666666666666" y2="151"/></g>
     <text class="mono" x="771.7" y="177.0" text-anchor="middle" font-size="11" fill="#8b949e">Robotics</text>
   </g>

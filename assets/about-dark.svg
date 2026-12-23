@@ -4,20 +4,21 @@
       .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 
-      @keyframes railGrow {
-        0% { stroke-dashoffset: 128; opacity: 0; }
-        2% { opacity: 1; }
-        13%, 85% { stroke-dashoffset: 0; opacity: 1; }
-        91%, 100% { stroke-dashoffset: 128; opacity: 0; }
+      @keyframes segDraw {
+        from { stroke-dashoffset: 32; opacity: 0.4; }
+        to { stroke-dashoffset: 0; opacity: 1; }
       }
-      @keyframes logBuild {
-        0% { opacity: 0; transform: translateX(-8px); }
-        3.5% { opacity: 1; transform: translateX(0); }
-        84% { opacity: 1; transform: translateX(0); }
-        90%, 100% { opacity: 0; transform: translateX(0); }
+      @keyframes dotIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
-      .rail { animation: railGrow 14.0s ease-out infinite; }
-      .row { opacity: 0; animation: logBuild 14.0s ease-out infinite; }
+      @keyframes txtIn {
+        from { opacity: 0; transform: translateX(-6px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .seg { animation: segDraw 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .dot { animation: dotIn 0.28s ease-out both; }
+      .row-txt { animation: txtIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
     
     </style>
   </defs>
@@ -25,37 +26,40 @@
   <rect x="20" y="20" width="9" height="9" rx="1.8" fill="#e51d2e"/>
   <text class="mono" x="37" y="28.5" font-size="13.5" font-weight="700" fill="#f0f6fc">about</text>
   <text class="mono" x="92" y="28.5" font-size="12" fill="#484f58">git log --graph</text>
-  <line class="rail" x1="26" y1="66" x2="26" y2="194" stroke="#8c111d" stroke-width="2" stroke-dasharray="128" stroke-dashoffset="128"/>
-  <g class="row" style="animation-delay:0.0s">
-    <rect x="21.5" y="61.5" width="9" height="9" rx="2" fill="#ff3b4a"/>
+  <line class="seg" x1="26" y1="66" x2="26" y2="98" stroke="#8c111d" stroke-width="2" stroke-dasharray="32" stroke-dashoffset="32" style="animation-delay:0.2s"/>
+  <line class="seg" x1="26" y1="98" x2="26" y2="130" stroke="#8c111d" stroke-width="2" stroke-dasharray="32" stroke-dashoffset="32" style="animation-delay:0.44s"/>
+  <line class="seg" x1="26" y1="130" x2="26" y2="162" stroke="#8c111d" stroke-width="2" stroke-dasharray="32" stroke-dashoffset="32" style="animation-delay:0.68s"/>
+  <line class="seg" x1="26" y1="162" x2="26" y2="194" stroke="#8c111d" stroke-width="2" stroke-dasharray="32" stroke-dashoffset="32" style="animation-delay:0.92s"/>
+  <rect class="dot" x="21.5" y="61.5" width="9" height="9" rx="2" fill="#ff3b4a" style="animation-delay:0.1s"/>
+  <rect class="dot" x="21.5" y="93.5" width="9" height="9" rx="2" fill="#e51d2e" style="animation-delay:0.34s"/>
+  <rect class="dot" x="21.5" y="125.5" width="9" height="9" rx="2" fill="#e51d2e" style="animation-delay:0.58s"/>
+  <rect class="dot" x="21.5" y="157.5" width="9" height="9" rx="2" fill="#e51d2e" style="animation-delay:0.82s"/>
+  <rect class="dot" x="21.5" y="189.5" width="9" height="9" rx="2" fill="#e51d2e" style="animation-delay:1.06s"/>
+  <g class="row-txt" style="animation-delay:0.14s">
     <text class="mono" x="44" y="70" font-size="12.5" font-weight="600" fill="#e51d2e">a9f4c12</text>
     <text class="mono" x="104" y="70" font-size="12.5" font-weight="700" fill="#ff3b4a">(HEAD -&gt; main)</text>
     <text class="mono" x="218" y="70" font-size="12.5" fill="#f0f6fc">Building full-stack web apps with TypeScript, React &amp; modern tooling</text>
     <text class="mono" x="840" y="70" text-anchor="end" font-size="11" fill="#484f58">Today</text>
   </g>
-  <g class="row" style="animation-delay:0.28s">
-    <rect x="21.5" y="93.5" width="9" height="9" rx="2" fill="#e51d2e"/>
+  <g class="row-txt" style="animation-delay:0.38s">
     <text class="mono" x="44" y="102" font-size="12.5" font-weight="600" fill="#e51d2e">7e3b8d0</text>
     
     <text class="mono" x="104" y="102" font-size="12.5" fill="#f0f6fc">Trained YOLOv8 + DIP model for real-time CCTV weapon detection</text>
     <text class="mono" x="840" y="102" text-anchor="end" font-size="11" fill="#484f58">2025</text>
   </g>
-  <g class="row" style="animation-delay:0.56s">
-    <rect x="21.5" y="125.5" width="9" height="9" rx="2" fill="#e51d2e"/>
+  <g class="row-txt" style="animation-delay:0.62s">
     <text class="mono" x="44" y="134" font-size="12.5" font-weight="600" fill="#e51d2e">5c1a9f4</text>
     
     <text class="mono" x="104" y="134" font-size="12.5" fill="#f0f6fc">Built YOM smart planter — IoT sensors, embedded C/C++ &amp; plant DB</text>
     <text class="mono" x="840" y="134" text-anchor="end" font-size="11" fill="#484f58">2025</text>
   </g>
-  <g class="row" style="animation-delay:0.84s">
-    <rect x="21.5" y="157.5" width="9" height="9" rx="2" fill="#e51d2e"/>
+  <g class="row-txt" style="animation-delay:0.86s">
     <text class="mono" x="44" y="166" font-size="12.5" font-weight="600" fill="#e51d2e">3d8e2b1</text>
     
     <text class="mono" x="104" y="166" font-size="12.5" fill="#f0f6fc">Kyutech × KMUTNB international PBL robotics engineering project</text>
     <text class="mono" x="840" y="166" text-anchor="end" font-size="11" fill="#484f58">2024</text>
   </g>
-  <g class="row" style="animation-delay:1.12s">
-    <rect x="21.5" y="189.5" width="9" height="9" rx="2" fill="#e51d2e"/>
+  <g class="row-txt" style="animation-delay:1.1s">
     <text class="mono" x="44" y="198" font-size="12.5" font-weight="600" fill="#e51d2e">1b0f6e9</text>
     
     <text class="mono" x="104" y="198" font-size="12.5" fill="#f0f6fc">init: Robotic Engineering student — Robotics, IoT &amp; Web Dev</text>
