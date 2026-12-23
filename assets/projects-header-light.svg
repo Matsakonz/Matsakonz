@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 44" width="100%" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 42" width="100%" role="img">
   <defs>
     <style>
       .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
@@ -6,8 +6,8 @@
 
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="43" rx="10" fill="#ffffff" stroke="#d0d7de"/>
-  <rect x="24" y="17" width="10" height="10" rx="2" fill="#e11d48"/>
-  <text class="mono" x="42" y="26" font-size="13.5" font-weight="700" fill="#1f2328">projects</text>
-  <text class="mono" x="122" y="26" font-size="12" fill="#8c959f">gh repo list --pinned</text>
+  <rect width="860" height="42" fill="#ffffff"/>
+  <rect x="20" y="18" width="9" height="9" rx="1.8" fill="#d91b2c"/>
+  <text class="mono" x="37" y="26.5" font-size="13.5" font-weight="700" fill="#1f2328">projects</text>
+  <text class="mono" x="116" y="26.5" font-size="12" fill="#8c959f">gh repo list --pinned</text>
 </svg>

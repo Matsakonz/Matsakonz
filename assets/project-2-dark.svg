@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 132" width="100%" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 126" width="100%" role="img">
   <defs>
     <style>
       .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 
       @keyframes cardBuild {
-        0% { opacity: 0; transform: translateY(6px); }
-        5% { opacity: 1; transform: translateY(0); }
+        0% { opacity: 0; transform: translateY(8px); }
+        4% { opacity: 1; transform: translateY(0); }
         84% { opacity: 1; transform: translateY(0); }
-        91% { opacity: 0; transform: translateY(0); }
-        100% { opacity: 0; transform: translateY(6px); }
+        90%, 100% { opacity: 0; transform: translateY(0); }
       }
-      .card { opacity: 0; animation: cardBuild 12s ease-out infinite; }
+      .card { opacity: 0; animation: cardBuild 14.0s ease-out infinite; }
     
     </style>
   </defs>
-  <g class="card" style="animation-delay:0.4s">
-  <rect x="0.5" y="0.5" width="423" height="131" rx="11" fill="#0d1117" stroke="#21262d"/>
-  <rect x="22" y="21" width="9" height="9" rx="2" fill="#e11d48"/>
-  <text class="mono" x="39" y="30" font-size="13.5" font-weight="700" fill="#fb7185">WebBrowser-Extension-wrong-t</text>
-  <rect x="352" y="16" width="52" height="20" rx="10" fill="#1f1218" stroke="#4c0519"/>
-  <text class="mono" x="378" y="29.5" text-anchor="middle" font-size="10" fill="#8b949e">Public</text>
-  <text class="sans" x="22" y="62" font-size="12.5" fill="#8b949e">This is a Chrome extensions that help you when</text>
-  <text class="sans" x="22" y="80" font-size="12.5" fill="#8b949e">you type something, but you forgot to change th…</text>
-  <rect x="22" y="102" width="8" height="8" rx="2" fill="#fb7185"/><text class="mono" x="35" y="110" font-size="11" fill="#8b949e">JavaScript</text>
-  <rect x="116.0" y="102" width="8" height="8" rx="2" fill="#881337"/><text class="mono" x="129.0" y="110" font-size="11" fill="#8b949e">HTML</text>
-  <rect x="169.2" y="102" width="8" height="8" rx="2" fill="#4c0519"/><text class="mono" x="182.2" y="110" font-size="11" fill="#8b949e">CSS</text>
-  <text class="mono" x="402" y="110" text-anchor="end" font-size="11" fill="#484f58">★ 1</text>
+  <rect width="424" height="126" fill="#0d1117"/>
+  <g class="card" style="animation-delay:0.48s">
+    <rect x="0.5" y="0.5" width="423" height="125" rx="8" fill="#0d1117" stroke="#1f242c"/>
+    <rect x="20" y="19" width="9" height="9" rx="1.8" fill="#e51d2e"/>
+    <text class="mono" x="37" y="28" font-size="13.5" font-weight="700" fill="#ff3b4a">WebBrowser-Extension-wrong-t</text>
+    <rect x="356" y="14" width="50" height="19" rx="9.5" fill="#1a0c0f" stroke="#4a0a11"/>
+    <text class="mono" x="381" y="27" text-anchor="middle" font-size="10" fill="#8b949e">Public</text>
+  <text class="sans" x="20" y="58" font-size="12.5" fill="#8b949e">This is a Chrome extensions that help you when</text>
+  <text class="sans" x="20" y="76" font-size="12.5" fill="#8b949e">you type something, but you forgot to change th…</text>
+  <rect x="20" y="96" width="8" height="8" rx="1.8" fill="#ff3b4a"/><text class="mono" x="33" y="104" font-size="11" fill="#8b949e">JavaScript</text>
+  <rect x="114.0" y="96" width="8" height="8" rx="1.8" fill="#8c111d"/><text class="mono" x="127.0" y="104" font-size="11" fill="#8b949e">HTML</text>
+  <rect x="167.2" y="96" width="8" height="8" rx="1.8" fill="#4a0a11"/><text class="mono" x="180.2" y="104" font-size="11" fill="#8b949e">CSS</text>
+    <text class="mono" x="404" y="104" text-anchor="end" font-size="11" fill="#484f58">★ 1</text>
   </g>
 </svg>
