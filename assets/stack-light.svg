@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 214" width="100%" role="img">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+      @keyframes tilePulse {
+        0%, 84%, 100% { opacity: 1; }
+        92% { opacity: 0.55; }
+      }
+      .tile { animation: tilePulse 6.5s ease-in-out infinite; }
+    
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="213" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="24" y="22" width="10" height="10" rx="2" fill="#e11d48"/>
+  <text class="mono" x="42" y="31" font-size="13.5" font-weight="700" fill="#1f2328">stack</text>
+  <text class="mono" x="98" y="31" font-size="12" fill="#8c959f">ls ~/stack | wc -l   12</text>
+  <g class="tile" style="animation-delay:0.0s">
+    <rect x="24" y="54" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="36" y="69" width="32" height="32" rx="7" fill="#3178c6"/>
+    <text class="mono" x="52" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">TS</text>
+    <text class="mono" x="76" y="89" font-size="11" font-weight="600" fill="#1f2328">TypeScript</text>
+  </g>
+  <g class="tile" style="animation-delay:0.06s">
+    <rect x="161" y="54" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="173" y="69" width="32" height="32" rx="7" fill="#f7df1e"/>
+    <text class="mono" x="189" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#0d1117">JS</text>
+    <text class="mono" x="213" y="89" font-size="11" font-weight="600" fill="#1f2328">JavaScript</text>
+  </g>
+  <g class="tile" style="animation-delay:0.12s">
+    <rect x="298" y="54" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="310" y="69" width="32" height="32" rx="7" fill="#3776ab"/>
+    <text class="mono" x="326" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">PY</text>
+    <text class="mono" x="350" y="89" font-size="11" font-weight="600" fill="#1f2328">Python</text>
+  </g>
+  <g class="tile" style="animation-delay:0.18s">
+    <rect x="435" y="54" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="447" y="69" width="32" height="32" rx="7" fill="#5c6bc0"/>
+    <text class="mono" x="463" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">C</text>
+    <text class="mono" x="487" y="89" font-size="11" font-weight="600" fill="#1f2328">C</text>
+  </g>
+  <g class="tile" style="animation-delay:0.24s">
+    <rect x="572" y="54" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="584" y="69" width="32" height="32" rx="7" fill="#00599c"/>
+    <text class="mono" x="600" y="89" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">C++</text>
+    <text class="mono" x="624" y="89" font-size="11" font-weight="600" fill="#1f2328">C++</text>
+  </g>
+  <g class="tile" style="animation-delay:0.3s">
+    <rect x="709" y="54" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="721" y="69" width="32" height="32" rx="7" fill="#e34f26"/>
+    <text class="mono" x="737" y="89" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">HTML</text>
+    <text class="mono" x="761" y="89" font-size="11" font-weight="600" fill="#1f2328">HTML/CSS</text>
+  </g>
+  <g class="tile" style="animation-delay:0.36s">
+    <rect x="24" y="130" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="36" y="145" width="32" height="32" rx="7" fill="#61dafb"/>
+    <text class="mono" x="52" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#0d1117">RE</text>
+    <text class="mono" x="76" y="165" font-size="11" font-weight="600" fill="#1f2328">React</text>
+  </g>
+  <g class="tile" style="animation-delay:0.42s">
+    <rect x="161" y="130" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="173" y="145" width="32" height="32" rx="7" fill="#e11d48"/>
+    <text class="mono" x="189" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">NX</text>
+    <text class="mono" x="213" y="165" font-size="11" font-weight="600" fill="#1f2328">Next.js</text>
+  </g>
+  <g class="tile" style="animation-delay:0.48s">
+    <rect x="298" y="130" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="310" y="145" width="32" height="32" rx="7" fill="#5fa04e"/>
+    <text class="mono" x="326" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">ND</text>
+    <text class="mono" x="350" y="165" font-size="11" font-weight="600" fill="#1f2328">Node.js</text>
+  </g>
+  <g class="tile" style="animation-delay:0.54s">
+    <rect x="435" y="130" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="447" y="145" width="32" height="32" rx="7" fill="#e11d48"/>
+    <text class="mono" x="463" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">CV</text>
+    <text class="mono" x="487" y="165" font-size="11" font-weight="600" fill="#1f2328">OpenCV</text>
+  </g>
+  <g class="tile" style="animation-delay:0.6s">
+    <rect x="572" y="130" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="584" y="145" width="32" height="32" rx="7" fill="#fb7185"/>
+    <text class="mono" x="600" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#0d1117">AI</text>
+    <text class="mono" x="624" y="165" font-size="11" font-weight="600" fill="#1f2328">YOLOv8</text>
+  </g>
+  <g class="tile" style="animation-delay:0.66s">
+    <rect x="709" y="130" width="124" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="721" y="145" width="32" height="32" rx="7" fill="#f59e0b"/>
+    <text class="mono" x="737" y="165" text-anchor="middle" font-size="10" font-weight="800" fill="#0d1117">IoT</text>
+    <text class="mono" x="761" y="165" font-size="11" font-weight="600" fill="#1f2328">Robotics</text>
+  </g>
+</svg>

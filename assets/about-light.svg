@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 238" width="100%" role="img">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+      @keyframes rowPulse {
+        0%, 82%, 100% { opacity: 1; }
+        90% { opacity: 0.65; }
+      }
+      .row { animation: rowPulse 7s ease-in-out infinite; }
+    
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="237" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="24" y="22" width="10" height="10" rx="2" fill="#e11d48"/>
+  <text class="mono" x="42" y="31" font-size="13.5" font-weight="700" fill="#1f2328">about</text>
+  <text class="mono" x="98" y="31" font-size="12" fill="#8c959f">git log --graph --oneline</text>
+  <line x1="31" y1="66" x2="31" y2="194" stroke="#fda4af" stroke-width="2"/>
+  <g class="row" style="animation-delay:0.0s">
+    <rect x="26" y="61" width="10" height="10" rx="2.5" fill="#be123c"/>
+    <text class="mono" x="50" y="70" font-size="12.5" font-weight="600" fill="#e11d48">a9f4c12</text>
+    <text class="mono" x="112" y="70" font-size="12.5" font-weight="700" fill="#be123c">(HEAD -&gt; main)</text>
+    <text class="mono" x="228" y="70" font-size="12.5" fill="#1f2328">Building full-stack web apps with TypeScript, React &amp; modern tooling</text>
+  </g>
+  <g class="row" style="animation-delay:0.12s">
+    <rect x="26" y="93" width="10" height="10" rx="2.5" fill="#e11d48"/>
+    <text class="mono" x="50" y="102" font-size="12.5" font-weight="600" fill="#e11d48">7e3b8d0</text>
+    
+    <text class="mono" x="112" y="102" font-size="12.5" fill="#1f2328">Trained YOLOv8 + DIP model for real-time CCTV weapon detection</text>
+  </g>
+  <g class="row" style="animation-delay:0.24s">
+    <rect x="26" y="125" width="10" height="10" rx="2.5" fill="#e11d48"/>
+    <text class="mono" x="50" y="134" font-size="12.5" font-weight="600" fill="#e11d48">5c1a9f4</text>
+    
+    <text class="mono" x="112" y="134" font-size="12.5" fill="#1f2328">Built YOM smart planter — IoT sensors, embedded C/C++ &amp; plant DB</text>
+  </g>
+  <g class="row" style="animation-delay:0.36s">
+    <rect x="26" y="157" width="10" height="10" rx="2.5" fill="#e11d48"/>
+    <text class="mono" x="50" y="166" font-size="12.5" font-weight="600" fill="#e11d48">3d8e2b1</text>
+    
+    <text class="mono" x="112" y="166" font-size="12.5" fill="#1f2328">Kyutech × KMUTNB international PBL robotics engineering project</text>
+  </g>
+  <g class="row" style="animation-delay:0.48s">
+    <rect x="26" y="189" width="10" height="10" rx="2.5" fill="#e11d48"/>
+    <text class="mono" x="50" y="198" font-size="12.5" font-weight="600" fill="#e11d48">1b0f6e9</text>
+    
+    <text class="mono" x="112" y="198" font-size="12.5" fill="#1f2328">init: Robotic Engineering student — Robotics, IoT &amp; Web Dev</text>
+  </g>
+</svg>

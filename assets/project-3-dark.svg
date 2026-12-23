@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 132" width="100%" role="img">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+      @keyframes cardPulse {
+        0%, 86%, 100% { opacity: 1; }
+        93% { opacity: 0.78; }
+      }
+      .card { animation: cardPulse 8s ease-in-out infinite; }
+    
+    </style>
+  </defs>
+  <g class="card" style="animation-delay:0.3s">
+  <rect x="0.5" y="0.5" width="423" height="131" rx="11" fill="#0d1117" stroke="#21262d"/>
+  <rect x="22" y="21" width="9" height="9" rx="2" fill="#e11d48"/>
+  <text class="mono" x="39" y="30" font-size="13.5" font-weight="700" fill="#fb7185">YOM_FinalProject</text>
+  <rect x="352" y="16" width="52" height="20" rx="10" fill="#1f1218" stroke="#4c0519"/>
+  <text class="mono" x="378" y="29.5" text-anchor="middle" font-size="10" fill="#8b949e">Public</text>
+  <text class="sans" x="22" y="62" font-size="12.5" fill="#8b949e">YOM is a smart planter that monitors plant needs</text>
+  <text class="sans" x="22" y="80" font-size="12.5" fill="#8b949e">based on a built-in database.</text>
+  <rect x="22" y="102" width="8" height="8" rx="2" fill="#fb7185"/><text class="mono" x="35" y="110" font-size="11" fill="#8b949e">C</text>
+  <rect x="54.8" y="102" width="8" height="8" rx="2" fill="#881337"/><text class="mono" x="67.8" y="110" font-size="11" fill="#8b949e">HTML</text>
+  <rect x="108.0" y="102" width="8" height="8" rx="2" fill="#4c0519"/><text class="mono" x="121.0" y="110" font-size="11" fill="#8b949e">C++</text>
+  <text class="mono" x="402" y="110" text-anchor="end" font-size="11" fill="#484f58">★ 1</text>
+  </g>
+</svg>

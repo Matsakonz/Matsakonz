@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 132" width="100%" role="img">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+      @keyframes cardPulse {
+        0%, 86%, 100% { opacity: 1; }
+        93% { opacity: 0.78; }
+      }
+      .card { animation: cardPulse 8s ease-in-out infinite; }
+    
+    </style>
+  </defs>
+  <g class="card" style="animation-delay:0.0s">
+  <rect x="0.5" y="0.5" width="423" height="131" rx="11" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="22" y="21" width="9" height="9" rx="2" fill="#e11d48"/>
+  <text class="mono" x="39" y="30" font-size="13.5" font-weight="700" fill="#be123c">Dobot_1stYproject</text>
+  <rect x="352" y="16" width="52" height="20" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+  <text class="mono" x="378" y="29.5" text-anchor="middle" font-size="10" fill="#59636e">Public</text>
+  <text class="sans" x="22" y="62" font-size="12.5" fill="#59636e">1st-year robotics engineering project</text>
+  <text class="sans" x="22" y="80" font-size="12.5" fill="#59636e">controlling a Dobot robotic arm with Python.</text>
+  <rect x="22" y="102" width="8" height="8" rx="2" fill="#9f1239"/><text class="mono" x="35" y="110" font-size="11" fill="#59636e">Python</text>
+  <text class="mono" x="402" y="110" text-anchor="end" font-size="11" fill="#8c959f">★ 1</text>
+  </g>
+</svg>
