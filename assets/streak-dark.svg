@@ -760,12 +760,15 @@
     <rect class="c-shock" x="629.1" y="85.8" width="9.5" height="9.5" rx="2" fill="#4a0a11" style="animation-delay:1.13s"/>
     <rect class="c-base" x="629.1" y="97.7" width="9.5" height="9.5" rx="2" fill="#161b22" style="animation-delay:1.088s"/>
     <rect class="c-shock" x="629.1" y="97.7" width="9.5" height="9.5" rx="2" fill="#4a0a11" style="animation-delay:1.088s"/>
+    <rect class="c-real" x="629.1" y="97.7" width="9.5" height="9.5" rx="2" fill="#ff3b4a" style="animation-delay:1.088s"/>
+    <rect class="c-base" x="629.1" y="109.6" width="9.5" height="9.5" rx="2" fill="#161b22" style="animation-delay:1.13s"/>
+    <rect class="c-shock" x="629.1" y="109.6" width="9.5" height="9.5" rx="2" fill="#4a0a11" style="animation-delay:1.13s"/>
   </g>
   <g class="kpis">
-    <text class="mono" x="678" y="78" font-size="22" font-weight="800" fill="#ff3b4a">43</text>
+    <text class="mono" x="678" y="78" font-size="22" font-weight="800" fill="#ff3b4a">47</text>
     <text class="mono" x="678" y="94" font-size="10.5" fill="#8b949e">contributions this year</text>
 
-    <text class="mono" x="678" y="124" font-size="17" font-weight="700" fill="#f0f6fc">0 days</text>
+    <text class="mono" x="678" y="124" font-size="17" font-weight="700" fill="#f0f6fc">1 days</text>
     <text class="mono" x="678" y="139" font-size="10.5" fill="#8b949e">current streak</text>
 
     <text class="mono" x="678" y="166" font-size="17" font-weight="700" fill="#f0f6fc">3 days</text>
