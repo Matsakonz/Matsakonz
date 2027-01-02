@@ -765,6 +765,8 @@
     <rect class="c-shock" x="629.1" y="109.6" width="9.5" height="9.5" rx="2" fill="#fecdd3" style="animation-delay:1.13s"/>
     <rect class="c-base" x="629.1" y="121.5" width="9.5" height="9.5" rx="2" fill="#ebedf0" style="animation-delay:1.244s"/>
     <rect class="c-shock" x="629.1" y="121.5" width="9.5" height="9.5" rx="2" fill="#fecdd3" style="animation-delay:1.244s"/>
+    <rect class="c-base" x="629.1" y="133.4" width="9.5" height="9.5" rx="2" fill="#ebedf0" style="animation-delay:1.414s"/>
+    <rect class="c-shock" x="629.1" y="133.4" width="9.5" height="9.5" rx="2" fill="#fecdd3" style="animation-delay:1.414s"/>
   </g>
   <g class="kpis">
     <text class="mono" x="678" y="78" font-size="22" font-weight="800" fill="#b81422">47</text>
